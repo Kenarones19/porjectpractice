@@ -1,70 +1,110 @@
-// src/App.tsx
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import HomePage from './pages/HomePage';
 import AlumniDirectoryPage from './pages/AlumniDirectoryPage';
 import EventsPage from './pages/EventsPage';
 import NewsPage from './pages/NewsPage';
+import Layout from './components/layout/Layout';
 
-/**
- * Main App component that handles routing between different pages
- * This is a simple client-side router implementation
- * In a production application, you might want to use a routing library like React Router
- */
 function App() {
-  // State to track the current page
   const [currentPage, setCurrentPage] = useState('home');
 
-  // Listen for navigation events
-  React.useEffect(() => {
-    // Function to handle navigation
-    const handleNavigation = () => {
-      const path = window.location.pathname;
-      
-      if (path === '/' || path === '') {
+  // Function to handle navigation
+  const handleNavigation = (path: string) => {
+    switch (path) {
+      case '/':
         setCurrentPage('home');
-      } else if (path.includes('/alumni/directory')) {
-        setCurrentPage('alumni');
-      } else if (path.includes('/events')) {
+        break;
+      case '/alumni/directory':
+        setCurrentPage('alumni-directory');
+        break;
+      case '/alumni/batches':
+        setCurrentPage('alumni-batches');
+        break;
+      case '/alumni/achievements':
+        setCurrentPage('alumni-achievements');
+        break;
+      case '/events':
         setCurrentPage('events');
-      } else if (path.includes('/news')) {
+        break;
+      case '/news':
         setCurrentPage('news');
-      }
+        break;
+      case '/contact':
+        setCurrentPage('contact');
+        break;
+      default:
+        setCurrentPage('home');
+    }
+  };
+
+  // Listen for navigation events
+  useEffect(() => {
+    // Initial navigation
+    handleNavigation(window.location.pathname);
+
+    // Handle browser back/forward buttons
+    const handlePopState = () => {
+      handleNavigation(window.location.pathname);
     };
 
-    // Add event listener for popstate (browser back/forward buttons)
-    window.addEventListener('popstate', handleNavigation);
-    
-    // Initial navigation check
-    handleNavigation();
+    window.addEventListener('popstate', handlePopState);
 
-    // Override anchor clicks for client-side navigation
-    document.addEventListener('click', (e) => {
+    // Handle link clicks
+    const handleClick = (e: MouseEvent) => {
       const target = e.target as HTMLElement;
       const anchor = target.closest('a');
       
-      if (anchor && anchor.href && anchor.href.startsWith(window.location.origin) && !anchor.target) {
+      if (anchor && anchor.href && anchor.href.startsWith(window.location.origin)) {
         e.preventDefault();
-        
         const path = anchor.pathname;
         window.history.pushState({}, '', path);
-        handleNavigation();
+        handleNavigation(path);
       }
-    });
+    };
 
-    // Cleanup
+    document.addEventListener('click', handleClick);
+
     return () => {
-      window.removeEventListener('popstate', handleNavigation);
+      window.removeEventListener('popstate', handlePopState);
+      document.removeEventListener('click', handleClick);
     };
   }, []);
 
-  // Render the appropriate page based on the current path
+  // Render the appropriate page based on the current route
+  const renderPage = () => {
+    switch (currentPage) {
+      case 'home':
+        return <HomePage />;
+      case 'alumni-directory':
+        return <AlumniDirectoryPage />;
+      case 'alumni-batches':
+        return <div className="container-custom py-16">
+          <h1 className="text-3xl font-bold mb-6">Alumni Batches</h1>
+          <p>Alumni batches page content will be added here.</p>
+        </div>;
+      case 'alumni-achievements':
+        return <div className="container-custom py-16">
+          <h1 className="text-3xl font-bold mb-6">Alumni Achievements</h1>
+          <p>Alumni achievements page content will be added here.</p>
+        </div>;
+      case 'events':
+        return <EventsPage />;
+      case 'news':
+        return <NewsPage />;
+      case 'contact':
+        return <div className="container-custom py-16">
+          <h1 className="text-3xl font-bold mb-6">Contact Us</h1>
+          <p>Contact page content will be added here.</p>
+        </div>;
+      default:
+        return <HomePage />;
+    }
+  };
+
   return (
-    <>
-      {currentPage === 'home' && <HomePage />}
-      {currentPage === 'alumni' && <AlumniDirectoryPage />}
-      {currentPage === 'events' && <EventsPage />}
-      {currentPage === 'news' && <NewsPage />}
-    </>
+    <Layout>
+      {renderPage()}
+    </Layout>
   );
 }
 

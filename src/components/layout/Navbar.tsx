@@ -1,21 +1,24 @@
-// src/components/layout/Navbar.tsx
 import React, { useState } from 'react';
 import { Menu, X, ChevronDown, GraduationCap } from 'lucide-react';
 
-// Navbar component with responsive design
-// You can customize the links, logo, and colors as needed
 const Navbar: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [dropdownOpen, setDropdownOpen] = useState(false);
 
-  // Function to toggle the mobile menu
   const toggleMenu = () => {
     setIsOpen(!isOpen);
   };
 
-  // Function to toggle the dropdown menu
   const toggleDropdown = () => {
     setDropdownOpen(!dropdownOpen);
+  };
+
+  const handleNavigation = (path: string) => {
+    setIsOpen(false);
+    setDropdownOpen(false);
+    window.history.pushState({}, '', path);
+    const navEvent = new PopStateEvent('popstate');
+    window.dispatchEvent(navEvent);
   };
 
   return (
@@ -24,17 +27,17 @@ const Navbar: React.FC = () => {
         <div className="flex justify-between items-center h-16">
           {/* Logo and school name */}
           <div className="flex items-center">
-            <a href="/" className="flex items-center space-x-2">
+            <button onClick={() => handleNavigation('/')} className="flex items-center space-x-2">
               <GraduationCap className="h-8 w-8 text-primary-600" />
               <span className="text-xl font-bold text-primary-800">SIIT SHS</span>
-            </a>
+            </button>
           </div>
 
           {/* Desktop navigation */}
           <div className="hidden md:flex items-center space-x-4">
-            <a href="/" className="px-3 py-2 text-neutral-700 hover:text-primary-600 transition-colors">
+            <button onClick={() => handleNavigation('/')} className="px-3 py-2 text-neutral-700 hover:text-primary-600 transition-colors">
               Home
-            </a>
+            </button>
             <div className="relative">
               <button
                 onClick={toggleDropdown}
@@ -44,39 +47,39 @@ const Navbar: React.FC = () => {
               </button>
               {dropdownOpen && (
                 <div className="absolute right-0 mt-2 w-48 bg-white rounded-md shadow-lg py-1 z-10 animate-slide-down">
-                  <a
-                    href="/alumni/directory"
-                    className="block px-4 py-2 text-sm text-neutral-700 hover:bg-primary-50 hover:text-primary-600"
+                  <button
+                    onClick={() => handleNavigation('/alumni/directory')}
+                    className="block w-full text-left px-4 py-2 text-sm text-neutral-700 hover:bg-primary-50 hover:text-primary-600"
                   >
                     Directory
-                  </a>
-                  <a
-                    href="/alumni/batches"
-                    className="block px-4 py-2 text-sm text-neutral-700 hover:bg-primary-50 hover:text-primary-600"
+                  </button>
+                  <button
+                    onClick={() => handleNavigation('/alumni/batches')}
+                    className="block w-full text-left px-4 py-2 text-sm text-neutral-700 hover:bg-primary-50 hover:text-primary-600"
                   >
                     Batches
-                  </a>
-                  <a
-                    href="/alumni/achievements"
-                    className="block px-4 py-2 text-sm text-neutral-700 hover:bg-primary-50 hover:text-primary-600"
+                  </button>
+                  <button
+                    onClick={() => handleNavigation('/alumni/achievements')}
+                    className="block w-full text-left px-4 py-2 text-sm text-neutral-700 hover:bg-primary-50 hover:text-primary-600"
                   >
                     Achievements
-                  </a>
+                  </button>
                 </div>
               )}
             </div>
-            <a href="/events" className="px-3 py-2 text-neutral-700 hover:text-primary-600 transition-colors">
+            <button onClick={() => handleNavigation('/events')} className="px-3 py-2 text-neutral-700 hover:text-primary-600 transition-colors">
               Events
-            </a>
-            <a href="/news" className="px-3 py-2 text-neutral-700 hover:text-primary-600 transition-colors">
+            </button>
+            <button onClick={() => handleNavigation('/news')} className="px-3 py-2 text-neutral-700 hover:text-primary-600 transition-colors">
               News
-            </a>
-            <a href="/contact" className="px-3 py-2 text-neutral-700 hover:text-primary-600 transition-colors">
+            </button>
+            <button onClick={() => handleNavigation('/contact')} className="px-3 py-2 text-neutral-700 hover:text-primary-600 transition-colors">
               Contact
-            </a>
-            <a href="/login" className="btn-primary ml-4">
+            </button>
+            <button className="btn-primary ml-4">
               Login
-            </a>
+            </button>
           </div>
 
           {/* Mobile menu button */}
@@ -94,48 +97,45 @@ const Navbar: React.FC = () => {
       {/* Mobile navigation */}
       {isOpen && (
         <div className="md:hidden bg-white pt-2 pb-4 px-4 animate-slide-down">
-          <a
-            href="/"
-            className="block px-3 py-2 rounded-md text-base font-medium text-neutral-700 hover:text-primary-600 hover:bg-primary-50"
+          <button
+            onClick={() => handleNavigation('/')}
+            className="block w-full text-left px-3 py-2 rounded-md text-base font-medium text-neutral-700 hover:text-primary-600 hover:bg-primary-50"
           >
             Home
-          </a>
-          <a
-            href="/alumni/directory"
-            className="block px-3 py-2 rounded-md text-base font-medium text-neutral-700 hover:text-primary-600 hover:bg-primary-50"
+          </button>
+          <button
+            onClick={() => handleNavigation('/alumni/directory')}
+            className="block w-full text-left px-3 py-2 rounded-md text-base font-medium text-neutral-700 hover:text-primary-600 hover:bg-primary-50"
           >
             Alumni Directory
-          </a>
-          <a
-            href="/alumni/batches"
-            className="block px-3 py-2 rounded-md text-base font-medium text-neutral-700 hover:text-primary-600 hover:bg-primary-50"
+          </button>
+          <button
+            onClick={() => handleNavigation('/alumni/batches')}
+            className="block w-full text-left px-3 py-2 rounded-md text-base font-medium text-neutral-700 hover:text-primary-600 hover:bg-primary-50"
           >
             Batches
-          </a>
-          <a
-            href="/events"
-            className="block px-3 py-2 rounded-md text-base font-medium text-neutral-700 hover:text-primary-600 hover:bg-primary-50"
+          </button>
+          <button
+            onClick={() => handleNavigation('/events')}
+            className="block w-full text-left px-3 py-2 rounded-md text-base font-medium text-neutral-700 hover:text-primary-600 hover:bg-primary-50"
           >
             Events
-          </a>
-          <a
-            href="/news"
-            className="block px-3 py-2 rounded-md text-base font-medium text-neutral-700 hover:text-primary-600 hover:bg-primary-50"
+          </button>
+          <button
+            onClick={() => handleNavigation('/news')}
+            className="block w-full text-left px-3 py-2 rounded-md text-base font-medium text-neutral-700 hover:text-primary-600 hover:bg-primary-50"
           >
             News
-          </a>
-          <a
-            href="/contact"
-            className="block px-3 py-2 rounded-md text-base font-medium text-neutral-700 hover:text-primary-600 hover:bg-primary-50"
+          </button>
+          <button
+            onClick={() => handleNavigation('/contact')}
+            className="block w-full text-left px-3 py-2 rounded-md text-base font-medium text-neutral-700 hover:text-primary-600 hover:bg-primary-50"
           >
             Contact
-          </a>
-          <a
-            href="/login"
-            className="block mt-3 px-3 py-2 text-center rounded-md text-base font-medium text-white bg-primary-600 hover:bg-primary-700"
-          >
+          </button>
+          <button className="block w-full mt-3 px-3 py-2 text-center rounded-md text-base font-medium text-white bg-primary-600 hover:bg-primary-700">
             Login
-          </a>
+          </button>
         </div>
       )}
     </nav>
